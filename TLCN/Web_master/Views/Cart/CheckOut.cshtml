@@ -1,0 +1,194 @@
+﻿@using Web_master.Models
+@model List<Web_master.Models.CartItem>
+
+@{
+    ViewBag.Title = "CheckOut";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Checkout</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="aStar Fashion Template Project">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="styles/bootstrap-4.1.3/bootstrap.css">
+    <link href="~/Assets/client/plugins/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" href="~/Assets/client/plugins/OwlCarousel2-2.2.1/owl.carousel.css">
+    <link rel="stylesheet" type="text/css" href="~/Assets/client/plugins/OwlCarousel2-2.2.1/owl.theme.default.css">
+    <link rel="stylesheet" type="text/css" href="~/Assets/client/plugins/OwlCarousel2-2.2.1/animate.css">
+    <link rel="stylesheet" type="text/css" href="~/Assets/client/styles/checkout.css">
+    <link rel="stylesheet" type="text/css" href="~/Assets/client/styles/checkout_responsive.css">
+</head>
+<body>
+    <div class="super_container">
+        <!-- Header -->
+        @if (Model.Count > 0)
+        {
+            using (Html.BeginForm("CheckOut", "Cart", FormMethod.Post))
+            {
+                <div class="checkout">
+                    <div class="section_container">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="checkout_container d-flex flex-xxl-row flex-column align-items-start justify-content-start">
+
+                                        <!-- Billing -->
+                                        <div class="billing checkout_box">
+                                            <div class="checkout_title">Billing Address</div>
+                                            <div class="checkout_form_container">
+                                                <form action="#" id="checkout_form" class="checkout_form">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <!-- Name -->
+                                                            <label for="checkout_name">First Name*</label>
+                                                            <input type="text" id="checkout_name" class="checkout_input">
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <!-- Country -->
+                                                        <label for="checkout_country">Country*</label>
+                                                        <select name="checkout_country" id="checkout_country" class="dropdown_item_select checkout_input">
+                                                            <option></option>
+
+                                                            <option>Lithuania</option>
+                                                            <option>Sweden</option>
+                                                            <option>UK</option>
+                                                            <option>Italy</option>
+                                                        </select>
+                                                    </div>
+                                                    <div>
+                                                        <!-- Address -->
+                                                        <label for="checkout_address">Address</label>
+                                                        <input type="text" id="checkout_address" class="checkout_input">
+                                                    </div>
+                                                    <div>
+                                                        <!-- Zipcode -->
+                                                        <label for="checkout_zipcode">Zipcode</label>
+                                                        <input type="text" id="checkout_zipcode" class="checkout_input">
+                                                    </div>
+                                                    <div>
+                                                        <!-- City / Town -->
+                                                        <label for="checkout_city">City/Town</label>
+                                                        <select name="checkout_city" id="checkout_city" class="dropdown_item_select checkout_input">
+                                                            <option></option>
+                                                            <option>City 1</option>
+                                                            <option>City 2</option>
+                                                            <option>City 3</option>
+                                                            <option>City 4</option>
+                                                        </select>
+                                                    </div>
+                                                    <div>
+                                                        <!-- Province -->
+                                                        <label for="checkout_province">Province</label>
+                                                        <select name="checkout_province" id="checkout_province" class="dropdown_item_select checkout_input">
+                                                            <option></option>
+                                                            <option>Province 1</option>
+                                                            <option>Province 2</option>
+                                                            <option>Province 3</option>
+                                                            <option>Province 4</option>
+                                                        </select>
+                                                    </div>
+                                                    <div>
+                                                        <!-- Phone no -->
+                                                        <label for="checkout_phone">Phone no*</label>
+                                                        <input type="tel" id="checkout_phone" class="checkout_input">
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                        <!-- Cart Total -->
+                                        <div class="cart_total">
+                                            <div class="cart_total_inner checkout_box">
+                                                <div class="checkout_title">Cart total</div>
+
+                                                <ul class="cart_extra_total_list">
+                                                    <li class="d-flex flex-row align-items-center justify-content-start">
+                                                        @{ List<CartItem> temp = (List<CartItem>)Session["Cart"];
+                                                            int total = 0;
+                                                            foreach(CartItem item in temp)
+                                                            {
+                                                                if (item.Product.Status == false)
+                                                                {
+                                                                    total = total + (int)(item.Quantity * item.Product.Sale_Price);
+                                                                }
+                                                                else
+                                                                {
+                                                                    total = total + (int)(item.Product.Unit_price * item.Quantity);
+                                                                }
+                                                            }
+                                                            var total2 = string.Format("{0:N0}", total);
+                                                            }
+                                                        <div class="cart_extra_total_title">Subtotal</div>
+                                                        <div class="cart_extra_total_value ml-auto">@total</div>
+                                                    </li>
+                                                    <li class="d-flex flex-row align-items-center justify-content-start">
+                                                        <div class="cart_extra_total_title">Shipping</div>
+                                                        <div class="cart_extra_total_value ml-auto">Free</div>
+                                                    </li>
+                                                    <li class="d-flex flex-row align-items-center justify-content-start">
+                                                        <div class="cart_extra_total_title">Total</div>
+                                                        <div class="cart_extra_total_value ml-auto">@total</div>
+                                                    </li>
+                                                </ul>
+
+                                                <!-- Payment Options -->
+                                                <div class="payment">
+                                                    <div class="payment_options">
+                                                        <label class="payment_option clearfix">
+                                                            Paypal
+                                                            <input type="radio" name="radio">
+                                                            <span class="checkmark"></span>
+                                                        </label>
+                                                        <label class="payment_option clearfix">
+                                                            Cach on delivery
+                                                            <input type="radio" name="radio">
+                                                            <span class="checkmark"></span>
+                                                        </label>
+                                                        <label class="payment_option clearfix">
+                                                            Credit card
+                                                            <input type="radio" name="radio">
+                                                            <span class="checkmark"></span>
+                                                        </label>
+                                                        <label class="payment_option clearfix">
+                                                            Direct bank transfer
+                                                            <input type="radio" checked="checked" name="radio">
+                                                            <span class="checkmark"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="checkout_button trans_200">place order</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        }
+        else
+        {
+            <span class="alert alert-danger">Chưa có sản phẩm nào trong giỏ hàng</span>
+        }
+    </div>
+    <script src="~/Assets/client/js/jquery-3.2.1.min.js"></script>
+    <script src="~/Assets/client/styles/bootstrap-4.1.3/popper.js"></script>
+    <script src="~/Assets/client/styles/bootstrap-4.1.3/bootstrap.min.js"></script>
+    <script src="~/Assets/client/plugins/greensock/TweenMax.min.js"></script>
+    <script src="~/Assets/client/plugins/greensock/TimelineMax.min.js"></script>
+    <script src="~/Assets/client/plugins/scrollmagic/ScrollMagic.min.js"></script>
+    <script src="~/Assets/client/plugins/greensock/animation.gsap.min.js"></script>
+    <script src="~/Assets/client/plugins/greensock/ScrollToPlugin.min.js"></script>
+    <script src="~/Assets/client/plugins/OwlCarousel2-2.2.1/owl.carousel.js"></script>
+    <script src="~/Assets/client/plugins/easing/easing.js"></script>
+    <script src="~/Assets/client/plugins/parallax-js-master/parallax.min.js"></script>
+    <script src="~/Assets/client/js/checkout.js"></script>
+</body>
+</html>

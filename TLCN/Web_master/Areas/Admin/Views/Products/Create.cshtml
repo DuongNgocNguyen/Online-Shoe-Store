@@ -1,0 +1,53 @@
+﻿@model Model.EF.Product
+
+@{
+    ViewBag.Title = "Create Product";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("Create", "Products", FormMethod.Post))
+{
+<form>
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+    <div class="form-group">
+        @Html.LabelFor(model => model.CaID, "CaID", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownList("CaID", null, htmlAttributes: new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="small mb-1" for="inputName">Name</label>
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control py-4", @placeholder = "Enter name", @required = "required" })
+    </div>
+    <div class="form-group">
+        <label class="small mb-1" for="inputBirthDay">Img</label>
+        @Html.TextBoxFor(m => m.Img, new { @class = "form-control py-4" })
+    </div>
+    <div class="form-group">
+        <label class="small mb-1" for="inputEmailAddress">Unit Price</label>
+        @Html.TextBoxFor(m => m.Unit_price, new { @class = "form-control py-4" })
+    </div>
+    <div class="form-group">
+        <label class="small mb-1" for="inputEmailAddress">Sale Price</label>
+        @Html.TextBoxFor(m => m.Sale_Price, new { @class = "form-control py-4" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <div class="checkbox">
+                @Html.TextBoxFor(model => model.Status)
+            </div>
+        </div>
+    </div>
+    
+    <div type="submit" class="form-group mt-4 mb-0">
+        <input type="submit" value="Create" class="btn btn-primary btn-block" />
+
+    </div>
+</form>
+}
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

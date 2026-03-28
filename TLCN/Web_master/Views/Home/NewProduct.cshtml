@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Model.EF.Product>
+@{
+    ViewBag.Title = "New Product";
+}
+
+<div class="products">
+    <div class="section_container">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="products_container grid">
+                        @foreach (var item in Model)
+                        {
+                            if (item.Status == true)
+                            {
+                                <div class="product grid-item sale">
+                                    <div class="product_inner">
+                                        <div class="product_image">
+                                            <a href="/Products/Details?id=@item.PID">
+                                                <img id="i@(item.PID)" class="img-responsive" src="@Url.Content(item.Img)" alt="" width="240" height="240">
+                                            </a>
+                                            <div class="product_tag">sale</div>
+                                        </div>
+                                        <div class="product_content text-center">
+                                            <div class="product_title"><a href="product.html" style="display:block;text-overflow:ellipsis;width:150px;overflow:hidden;white-space:nowrap;">@item.Name</a></div>
+                                            <div class="product_price">@item.Unit_price<span>@item.Sale_Price</span></div>
+                                            <div class="product_button ml-auto mr-auto trans_200"><a href="#">wishlist</a></div>
+                                            <div class="product_button ml-auto mr-auto trans_200"><a href="@Url.Action("OrderNow", "Cart",new {id = item.PID },null)">add to cart</a></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="product grid-item">
+                                    <div class="product_inner">
+                                        <a href="/Products/Details?id=@item.PID">
+                                            <img id="i@(item.PID)" class="img-responsive" src="@Url.Content(item.Img)" alt="" width="240" height="240">
+                                        </a>
+                                        <div class="product_content text-center">
+                                            <div class="product_title"><a href="product.html" style="display:block;text-overflow:ellipsis;width:150px;overflow:hidden;white-space:nowrap;">@item.Name</a></div>
+                                            <div class="product_price">@item.Sale_Price</div>
+                                            <div class="product_button ml-auto mr-auto trans_200"><a href="#">wishlist</a></div>
+                                            <div class="product_button ml-auto mr-auto trans_200"><a href="@Url.Action("OrderNow", "Cart",new {id = item.PID },null)">add to cart</a></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

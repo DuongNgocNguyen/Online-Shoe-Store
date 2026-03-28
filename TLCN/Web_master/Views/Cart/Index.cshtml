@@ -1,0 +1,77 @@
+﻿@using Web_master.Models
+
+@{ ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <div class="panel-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Quantity</th>
+                            <th>Image</th>
+                            <th>Price</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in (List<CartItem>)Session["Cart"])
+                        {
+                            <tr>
+                                <td>@item.Product.Name</td>
+                                <td>
+                                    <input type="number" min=0 max=10 id="quantity" name="quantity" value="@item.Quantity">
+                                </td>
+                                <td>
+                                    <img src="@Url.Content(item.Product.Img)" alt="Sample Image" style="height:50px;width:100px;" />
+                                </td>
+                                <td>
+                                    @(item.Product.Status==false ? (item.Product.Sale_Price.GetValueOrDefault(0) * item.Quantity).ToString("N0") : (item.Product.Unit_price.GetValueOrDefault(0) * item.Quantity).ToString("N0"))$
+
+                                </td>
+                                <td><a href="/Cart/Delete?id=@item.Product.PID" class="btn-delete">Delete</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tr>
+                        <td>Total</td>
+                        <td>
+                            @{ List<CartItem> temp = (List<CartItem>)Session["Cart"];
+                                int total = 0;
+                                foreach (CartItem item in temp)
+                                {
+                                    if (item.Product.Status == false)
+                                    {
+                                        total = total + (int)(item.Quantity * item.Product.Sale_Price);
+                                    }
+                                    else
+                                    {
+                                        total = total + (int)(item.Product.Unit_price * item.Quantity);
+                                    }
+                                }
+                                var total2 = string.Format("{0:N0}", total);
+                            }
+                            @total2 $
+                        </td>
+                    </tr>
+                </table>
+                <a href="/Home" class="btn btn-default">
+                    Continue shopping
+                </a>
+                <button id="btnUpdate" class="btn">Update</button>
+                <a href="/Cart/CheckOut" class="btn btn-default">
+                    Pay
+                </a>
+                <br />
+            </div>
+        </div>
+    </div>
+</div>
+
+

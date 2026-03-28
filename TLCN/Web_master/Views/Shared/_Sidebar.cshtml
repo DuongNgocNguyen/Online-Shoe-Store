@@ -1,0 +1,140 @@
+﻿
+@{
+    Layout = null;
+}
+<div class="sidebar">
+
+    <!-- Info -->
+    <div class="info">
+        <div class="info_content d-flex flex-row align-items-center justify-content-start">
+
+            <!-- Language -->
+            <div class="info_languages has_children">
+                <div class="language_flag"><img src="~/Assets/client/images/flag_1.svg" alt="https://www.flaticon.com/authors/freepik"></div>
+                <div class="dropdown_text">english</div>
+                <div class="dropdown_arrow"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+
+                <!-- Language Dropdown Menu -->
+                <ul>
+                    <li>
+                        <a href="#">
+                            <div class="language_flag"><img src="~/Assets/client/images/flag_2.svg" alt="https://www.flaticon.com/authors/freepik"></div>
+                            <div class="dropdown_text">french</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div class="language_flag"><img src="~/Assets/client/images/flag_3.svg" alt="https://www.flaticon.com/authors/freepik"></div>
+                            <div class="dropdown_text">japanese</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div class="language_flag"><img src="~/Assets/client/images/flag_4.svg" alt="https://www.flaticon.com/authors/freepik"></div>
+                            <div class="dropdown_text">russian</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div class="language_flag"><img src="~/Assets/client/images/flag_5.svg" alt="https://www.flaticon.com/authors/freepik"></div>
+                            <div class="dropdown_text">spanish</div>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- Currency -->
+            <div class="info_currencies has_children">
+                <div class="dropdown_text">usd</div>
+                <div class="dropdown_arrow"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+
+                <!-- Currencies Dropdown Menu -->
+                <ul>
+                    <li><a href="#"><div class="dropdown_text">EUR</div></a></li>
+                    <li><a href="#"><div class="dropdown_text">YEN</div></a></li>
+                    <li><a href="#"><div class="dropdown_text">GBP</div></a></li>
+                    <li><a href="#"><div class="dropdown_text">CAD</div></a></li>
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Logo -->
+    <div class="sidebar_logo">
+        <a href="#"><div>a<span>star</span></div></a>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar_nav">
+        <ul>
+            @if (Session["cus_Name"] == null)
+            {
+                <li><a href="/Accounts/Login">Login<i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+            }
+            else
+            {
+                <li><a href="#" class="dropbtn">Hello @Session["cus_Name"]</a></li>
+
+            }
+            <li><a href="/Home/Index">Home<i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+            <li><a href="/Accounts/Edit?id=@Session["cus_id"]">Edit<i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+            <li><a href="/Cart/CheckOut">Check out<i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+            @if (Session["cus_Name"] == null)
+            {
+                <li><a href="/Accounts/Register">Register<i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+            }
+            else
+            {
+                <li><a href="/Accounts/Logout">Logout<i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+            }
+
+        </ul>
+    </nav>
+
+    <!-- Search -->
+    <div class="search">
+        @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+        {
+            <input type="text" value="@ViewBag.SearchString" class="search_input" name="searchString" placeholder="Search" required="required">
+            <button class="search_button"><i class="fa fa-search" aria-hidden="true"></i></button>
+        }
+    </div>
+
+    <!-- Cart -->
+    <div class="cart d-flex flex-row align-items-center justify-content-start">
+        @{ var sscard = Session["Cart"];}
+        @if (sscard == null)
+        {
+            <div class="cart_icon">
+                <a href="cart.html">
+                    <img src="~/Assets/client/images/bag.png" alt="">
+                    <div class="cart_num">0</div>
+                </a>
+            </div>
+            <div class="cart_text">bag</div>
+            <div class="cart_price">0</div>
+        }
+        else
+        {
+            <div class="cart_icon">
+                <a href="cart.html">
+                    <img src="~/Assets/client/images/bag.png" alt="">
+                    @{
+                        List<Web_master.Models.CartItem> temp2 = (List<Web_master.Models.CartItem>)Session["Cart"];
+                        var quaity = temp2.Count().ToString();
+                        double te = (double)temp2.Sum(x => x.Product.Status == true ? x.Quantity * x.Product.Unit_price : x.Quantity * x.Product.Sale_Price);
+                        te = te / 1000000;
+                        var total = string.Format("{0:N0}", te);
+                    }
+                    <div class="cart_num">@quaity</div>
+                </a>
+            </div>
+            <div class="cart_text">bag</div>
+            <div class="cart_price">@total M</div>
+        }
+
+    </div>
+</div>

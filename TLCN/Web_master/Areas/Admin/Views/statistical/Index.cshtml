@@ -1,0 +1,90 @@
+﻿
+@{
+    ViewBag.Title = "Thong ke doanh thu";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type="text/javascript">
+        google.load("visualization", "1", { packages: ["corechart"] });
+        google.setOnLoadCallback(drawChart);
+        function drawChart() {
+            $.ajax({
+                type: "POST",
+                url: "/Home/AjaxMethod",
+                data: '{}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (r) {
+                    var data = google.visualization.arrayToDataTable(r);
+                    //Pie Chart
+                    var options = {
+                        title: 'Pie Chart For Shoe Sales By Year 2013-2021',
+                        width: 800,
+                        height: 300
+                    };
+                    var chart = new google.visualization.PieChart($("#chart-1")[0]);
+                    chart.draw(data, options);
+                    //Bar Chart
+                    var options = {
+                        title: 'Bar Chart For Shoe Sales By Year 2013-2021',
+                        width: 800,
+                        height: 400
+                    };
+                    var chart = new google.visualization.BarChart($("#chart-2")[0]);
+                    chart.draw(data, options);
+                    var options = {
+                        title: 'Column Chart For Shoe Sales By Year 2013-2021',
+                        width: 800,
+                        height: 400
+                    };
+                    var chart = new google.visualization.ColumnChart($("#chart-3")[0]);
+                    chart.draw(data, options);
+                    var options = {
+                        title: 'Line Chart For Shoe Sales By Year 2013-2021',
+                        width: 800,
+                        height: 300
+                    };
+                    var chart = new google.visualization.LineChart($("#chart-4")[0]);
+                    chart.draw(data, options);
+                },
+                failure: function (r) {
+                    alert(r.d);
+                },
+                error: function (r) {
+                    alert(r.d);
+                }
+            });
+        }
+    </script>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h4 style="margin-left:200px">Pie Chart For Shoe Sales By Year 2018-2020</h4>
+                <div id="chart-1"></div>
+            </div>
+            <div class="col-md-6">
+                <h4 style="margin-left:200px">Bar Chart For Shoe Sales By Year 2018-2020</h4>
+                <div id="chart-2"></div>
+            </div>
+            <div class="col-md-6">
+                <h4 style="margin-left:200px">Column Chart For Shoe Sales By Year 2018-2020</h4>
+                <div id="chart-3"></div>
+            </div>
+            <div class="col-md-6">
+                <h4 style="margin-left:200px">Line Chart For Shoe Sales By Year 2018-2020</h4>
+                <div id="chart-4"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿@model Model.EF.Feedback
+@{
+    Layout = null;
+}
+
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<div class="container" style="width:40%;margin-top:2%">
+    @using (Html.BeginForm("Feedback", "Home", FormMethod.Post))
+    {
+        <form>
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+            @Html.TextBoxFor(m => m.Fname, new { @class = "form-control", @placeholder = "Name" })
+
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder = "Email" })
+
+            @Html.TextAreaFor(m => m.Fcontent, new { @class = "form-control", @placeholder = "Your Feedback" })
+        </form>
+        <div type="submit" class="form-group mt-4 mb-0">
+            <input type="submit" value="Send" class="btn btn-block btn-primary" />
+        </div>
+    }
+</div>

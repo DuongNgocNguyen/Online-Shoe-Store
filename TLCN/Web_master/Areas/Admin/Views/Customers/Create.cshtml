@@ -1,0 +1,43 @@
+﻿@model Model.EF.Customer
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Create Customer</h2>
+
+@using (Html.BeginForm("Create", "Customers", FormMethod.Post))
+{
+    <form>
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        <div class="form-group">
+            <label class="small mb-1" for="inputName">Name</label>
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control py-4", @placeholder = "Enter name", @required = "required" })
+        </div>
+        <div class="form-group">
+            <label class="small mb-1" for="inputBirthDay">Birth Day</label>
+            @Html.TextBoxFor(m => m.BirthDay, new { @class = "form-control py-4", @type = "date" })
+        </div>
+        <div class="form-group">
+            <label class="small mb-1" for="inputEmailAddress">Email</label>
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control py-4", @placeholder = "Enter Email", @type = "email", @required = "required" })
+        </div>
+        <div class="form-row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="small mb-1" for="inputPassword">Password</label>
+                    @Html.TextBoxFor(m => m.Password, new { @class = "form-control py-4", @type = "password", @placeholder = "Enter password", @required = "required" })
+                </div>
+            </div>
+        </div>
+        <div type="submit" class="form-group mt-4 mb-0">
+            <input type="submit" value="Create" class="btn btn-primary btn-block" />
+
+        </div>
+    </form>
+}
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
